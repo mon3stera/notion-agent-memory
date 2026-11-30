@@ -1,0 +1,15 @@
+# Local overflow L1 cache & machine-specific artifacts
+**/L1_CORE_EXT.md
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+.vscode/
+.idea/

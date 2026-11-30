@@ -1,0 +1,33 @@
+{
+  "harness": "antigravity",
+  "plugin": {
+    "name": "notion-memory",
+    "displayName": "Notion Four-Layer Memory",
+    "version": "1.0.0",
+    "author": "mon3stera",
+    "repository": "https://github.com/mon3stera/notion-agent-memory",
+    "logo": "assets/logo.svg",
+    "description": "Cross-agent four-layer memory system (L1 Core, L2 Semantic, L3 Episodic, L4 Deep Docs) backed by Notion MCP, with progressive disclosure, search-before-write conflict resolution, and weekly Dream consolidation.",
+    "suggestedPrompts": [
+      "帮我初始化或绑定 Notion 四层记忆库",
+      "把本次对话的关键结论同步到 L3 情景日志",
+      "运行一次每周 Dream 记忆整理任务"
+    ]
+  },
+  "mcpServerName": "notion-memory-notion",
+  "defaultInstallDir": "~/.gemini/config/plugins/notion-memory",
+  "skills": {
+    "notion-memory-init": {
+      "workflow": "init.md",
+      "description": "Initialize or rebind the Notion four-layer cross-agent memory system (Hub page, L1 Core Memory page, L2 General Memory database with L4 body docs, and L3 Episodic Log database), then write their Notion IDs and Data Source IDs back into the plugin configuration and sync the local L1 cache. Use when setting up the Notion memory system for the first time, migrating to a new machine, when AGENTS.md shows UNINITIALIZED IDs, or when the user asks to initialize/rebuild/rebind their Notion memory space."
+    },
+    "notion-memory-ops": {
+      "workflow": "ops.md",
+      "description": "Execute daily read, write, search-before-write upsert, conflict resolution, L3 episodic session logging, L4 deep-document retrieval, and L1 bidirectional sync against the Notion four-layer memory system. Use whenever retrieving user context/history from Notion, saving new facts/preferences/decisions/docs to L2/L4, logging session summaries/troubleshooting notes to L3, or updating and refreshing L1 Core Memory."
+    },
+    "notion-memory-dream": {
+      "workflow": "dream.md",
+      "description": "Run the periodic Dream memory consolidation job: scan the past 7 days of unprocessed L3 episodic logs in Notion, cluster and distill durable insights into L2/L4 using search-before-write and conflict overwrite, promote or prune L1 Core Memory within its 40,000-character budget, sync the local L1 cache, mark processed L3 entries, and output a weekly Dream Report. Use when the user asks to run Dream consolidation, organize weekly memories, or via a weekly scheduled run."
+    }
+  }
+}

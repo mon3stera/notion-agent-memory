@@ -1,0 +1,6 @@
+{
+  "transport": "streamable-http",
+  "url": "https://mcp.notion.com/mcp",
+  "auth": "oauth2",
+  "description": "Notion Official Remote MCP Server (supports block/Markdown read-write, structured database queries, and semantic search)."
+}
